@@ -1,24 +1,29 @@
-"""Picks the AI provider.
-
-AI_PROVIDER=mock   -> always the simulated provider
-AI_PROVIDER=claude -> Claude (needs ANTHROPIC_API_KEY)
-unset              -> Claude if ANTHROPIC_API_KEY is set, otherwise mock
-"""
+"""Explicit provider selection. Live failures never fall back to demo data."""
 from __future__ import annotations
 
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 from .base import ExtractionError, Extractor
 from .mock import MockExtractor
 
 
 def get_extractor() -> Extractor:
-    choice = os.getenv("AI_PROVIDER", "").lower()
-    if choice == "mock" or (not choice and not os.getenv("ANTHROPIC_API_KEY")):
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
+    choice = os.getenv("AI_PROVIDER", "").strip().lower()
+    if not choice:
+        choice = "perun" if os.getenv("PERUN_API_KEY") else "mock"
+    if choice == "mock":
         return MockExtractor()
-    from .claude import ClaudeExtractor  # imported lazily so mock mode needs no SDK
-
-    return ClaudeExtractor()
+    if choice == "perun":
+        from .perun import PerunExtractor
+        return PerunExtractor()
+    if choice == "claude":
+        from .claude import ClaudeExtractor  # legacy, explicit opt-in only
+        return ClaudeExtractor()
+    raise ExtractionError("Unknown AI_PROVIDER. Choose perun, mock or claude.")
 
 
 __all__ = ["ExtractionError", "Extractor", "get_extractor"]

@@ -56,7 +56,7 @@ class Extraction(BaseModel):
     """AI output: fields + how sure the model is about them."""
 
     fields: ExtractedFields
-    confidence: float = Field(description="Overall confidence 0.0-1.0")
+    confidence: float = Field(ge=0, le=1, allow_inf_nan=False, description="Overall confidence 0.0-1.0")
     uncertain_fields: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list, description="Problems noticed, e.g. blurry image")
 
@@ -71,7 +71,7 @@ class Document(BaseModel):
     path: str
     size: int
     status: DocStatus = "uploaded"
-    source: Optional[Literal["mock", "claude", "manual"]] = None
+    source: Optional[Literal["mock", "claude", "perun", "manual"]] = None
     extraction: Optional[Extraction] = None
     original_fields: Optional[ExtractedFields] = None  # AI draft before human edits
     edited_fields: list[str] = Field(default_factory=list)

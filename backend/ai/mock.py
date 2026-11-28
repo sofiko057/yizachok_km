@@ -3,7 +3,7 @@
 It does NOT read file contents. It returns pre-written extractions for the
 synthetic demo documents in /samples (matched by filename) and an empty,
 low-confidence result for anything else, so the manual-entry fallback is shown.
-Used when no ANTHROPIC_API_KEY is configured, so the demo runs offline.
+Used only in mock mode, so the demo can run offline.
 """
 from __future__ import annotations
 
@@ -97,7 +97,7 @@ class MockExtractor:
             uncertain_fields=["doc_type", "date", "amount", "currency"],
             notes=[
                 "MOCK provider cannot read arbitrary files. Fill the fields manually, "
-                "or set ANTHROPIC_API_KEY to enable real AI extraction."
+                "or configure AI_PROVIDER=perun and PERUN_API_KEY to enable real AI extraction."
             ],
         )
 

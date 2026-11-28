@@ -276,9 +276,11 @@ function docCard(d) {
 const FIELDS_COMMON = [["doc_type", "Type", "select"], ["vendor", "Vendor"], ["date", "Date", "date"], ["amount", "Amount", "number"], ["currency", "Currency"]];
 const FIELDS_BY = {
   transport: [["departure_datetime", "Departure", "datetime-local"], ["arrival_datetime", "Arrival", "datetime-local"],
-    ["from_city", "From city"], ["from_country", "From country"], ["to_city", "To city"], ["to_country", "To country"]],
+    ["from_city", "From city"], ["from_country", "From country"], ["to_city", "To city"], ["to_country", "To country"],
+    ["has_receipt", "This document is the receipt / invoice", "checkbox"]],
   hotel_booking: [["check_in", "Check-in", "date"], ["check_out", "Check-out", "date"], ["nights", "Nights", "number"],
-    ["city", "City"], ["country", "Country"], ["breakfast_included", "Breakfast included in price", "checkbox"]],
+    ["city", "City"], ["country", "Country"], ["breakfast_included", "Breakfast included in price", "checkbox"],
+    ["has_receipt", "This document is the receipt / invoice", "checkbox"]],
   other: [["city", "City"], ["country", "Country"], ["has_receipt", "This document is the receipt / invoice", "checkbox"]],
 };
 const REQUIRED = ["date", "amount", "currency"];
@@ -318,7 +320,7 @@ function reviewDoc(d) {
         <button data-reimb="${d.id}" data-v="false" class="${d.reimbursable === false ? "on" : ""}">Keep excluded</button>
         <button data-reimb="${d.id}" data-v="true" class="${d.reimbursable === true ? "on" : ""}">Client hospitality — claim it</button>
       </div></div></div>` : "";
-  const src = d.source === "mock" ? "AI draft · MOCK provider (simulated)" : d.source === "claude" ? "AI draft · Claude" : d.source === "manual" ? "Entered manually" : "";
+  const src = d.source === "mock" ? "AI draft · MOCK provider (simulated)" : d.source === "perun" ? "AI draft · PERUN" : d.source === "claude" ? "AI draft · Claude" : d.source === "manual" ? "Entered manually" : "";
   const emptyFailed = failed && !f ? { ...d, extraction: { fields: { doc_type: "other" }, uncertain_fields: [], notes: [] } } : d;
   return `<article class="rdoc ${enterCls("r" + d.id)} ${d.status === "verified" ? "verified" : ""}" id="doc-${d.id}">
     <div class="rdoc-head">

@@ -48,14 +48,14 @@ def _save(trip: Trip) -> None:
     d.mkdir(parents=True, exist_ok=True)
     with LOCK:  # extractions run in parallel threads
         tmp = d / "trip.json.tmp"
-        tmp.write_text(trip.model_dump_json(indent=2))
+        tmp.write_text(trip.model_dump_json(indent=2), encoding="utf-8")
         tmp.replace(d / "trip.json")
 
 
 def _load_all() -> None:
     for f in UPLOADS.glob("*/trip.json"):
         try:
-            t = Trip.model_validate_json(f.read_text())
+            t = Trip.model_validate_json(f.read_text(encoding="utf-8"))
             TRIPS[t.id] = t
         except ValidationError:
             pass
@@ -173,8 +173,8 @@ def extract(trip_id: str, doc_id: str):
         d.source, d.status, d.edited_fields = extractor.name, "extracted", []
     except ExtractionError as e:
         d.status, d.error, d.extraction = "failed", str(e), None
-    except Exception as e:  # never leave a document stuck in "extracting"
-        d.status, d.error, d.extraction = "failed", f"Unexpected error: {e}", None
+    except Exception:  # never leak provider bodies/secrets or leave a document stuck
+        d.status, d.error, d.extraction = "failed", "Document processing failed. Retry or enter the fields manually.", None
     _save(t)
     return _view(t)
 
