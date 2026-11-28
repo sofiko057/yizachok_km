@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Expensify</title>
+  <!-- A 3-unit stroke renders at 2.25px in the 48px header mark. -->
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 15H20a9 9 0 0 0-9 9v13"/>
+    <path d="M11 49v6l5-4 5 4 5-4 5 4 5-4 5 4V44"/>
+    <path d="M41 29v6"/>
+    <path d="M19 30h12M19 36h9M19 42h5"/>
+  </g>
+  <g stroke="#0d6efd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m22 23 10-4L48 5h9L45 23H22Z"/>
+    <path d="M7 36C-3 47 6 51 20 48c11-2 20-6 25-10"/>
+    <path d="M59 32c0 4-6 10-6 10s-6-6-6-10a6 6 0 0 1 12 0Z"/>
+    <circle cx="53" cy="32" r="1.5" fill="#0d6efd" stroke="none"/>
+  </g>
+</svg>
