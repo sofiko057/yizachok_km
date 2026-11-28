@@ -75,7 +75,7 @@ const fileUrl = (d) => tripUrl(`/documents/${d.id}/file`);
 function toast(msg, kind = "") {
   const el = document.createElement("div");
   el.className = `toast ${kind}`;
-  el.innerHTML = `<span>${kind === "err" ? "⚠️" : kind === "ok" ? "✅" : "ℹ️"}</span><span>${esc(msg)}</span>`;
+  el.innerHTML = `<span class="toast-dot" aria-hidden="true"></span><span>${esc(msg)}</span>`;
   $("#toasts").append(el);
   setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 300); }, kind === "err" ? 6000 : 3500);
 }
@@ -195,7 +195,7 @@ function placeIndicator() {
 /* ---------- home ---------- */
 function viewHome() {
   return `<section class="hero view anim">
-    <span class="eyebrow">${ICON.spark.replace("<svg", '<svg width="14" height="14"')} AI travel-expense assistant</span>
+    <p class="eyebrow">AI travel-expense assistant</p>
     <h1>Make the expense report <span class="grad">disappear.</span></h1>
     <p class="lead">Drop your receipts, tickets and hotel e-mails. AI reads them, the rules engine calculates
       allowances and currency, you confirm — and a ready-to-sign report comes out.</p>
@@ -204,9 +204,9 @@ function viewHome() {
       <button class="btn" id="start-btn">Start a new trip ${ICON.arrow}</button>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="num"><s>~45 min</s>5 min</div><div class="lbl">active time per trip</div><div class="tag">target · estimated</div></div>
-      <div class="stat"><div class="num"><s>~30</s>0–3</div><div class="lbl">fields typed by hand</div><div class="tag">target · estimated</div></div>
-      <div class="stat"><div class="num"><s>2–3</s>1</div><div class="lbl">hand-overs to accounting</div><div class="tag">target · estimated</div></div>
+      <div class="stat"><div class="num"><span class="before">~45 min</span><span class="to" aria-label="to">→</span><span class="after">5 min</span></div><div class="lbl">active time per trip</div><div class="tag">target · estimated</div></div>
+      <div class="stat"><div class="num"><span class="before">~30</span><span class="to" aria-label="to">→</span><span class="after">0<span class="dash">–</span>3</span></div><div class="lbl">fields typed by hand</div><div class="tag">target · estimated</div></div>
+      <div class="stat"><div class="num"><span class="before">2<span class="dash">–</span>3</span><span class="to" aria-label="to">→</span><span class="after">1</span></div><div class="lbl">hand-overs to accounting</div><div class="tag">target · estimated</div></div>
     </div>
   </section>`;
 }
@@ -469,13 +469,13 @@ function viewReport() {
       </div>
       <div class="panel receipt-card">
         <h3>Hassle receipt</h3>
-        <table><thead><tr><th></th><th>Before</th><th>With Vyúčtuj</th></tr></thead><tbody>
+        <table><thead><tr><th></th><th>Before</th><th>With Expensify</th></tr></thead><tbody>
           <tr><td>Active time</td><td>~45 min <span class="label estimated">est.</span></td><td class="after">${mins != null ? `${mins} min` : "—"} <span class="label measured">measured</span></td></tr>
           <tr><td>Manual steps</td><td>7 <span class="label estimated">est.</span></td><td class="after">3 <span class="label measured">counted</span></td></tr>
           <tr><td>Fields typed by hand</td><td>~${m.auto_filled_fields + m.human_edits} <span class="label estimated">est.</span></td><td class="after">${m.human_edits} <span class="label measured">measured</span></td></tr>
           <tr><td>Fields filled by AI</td><td>0</td><td class="after">${m.auto_filled_fields} <span class="label measured">measured</span></td></tr>
           <tr><td>Problems found before sending</td><td>usually by accounting <span class="label estimated">est.</span></td><td class="after">${m.issues_found} <span class="label measured">measured</span></td></tr>
-          <tr><td>Hand-overs to accounting</td><td>2–3 <span class="label estimated">est.</span></td><td class="after">1 <span class="label simulated">simulated</span></td></tr>
+          <tr><td>Hand-overs to accounting</td><td><span class="range">2<span class="dash">–</span>3</span> <span class="label estimated">est.</span></td><td class="after">1 <span class="label simulated">simulated</span></td></tr>
         </tbody></table>
         <p class="provenance" style="margin-top:10px">“Before” figures are estimates from the manual walkthrough in SCENARIO.md; replace them with timed runs.</p>
       </div>
