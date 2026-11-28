@@ -1,0 +1,8 @@
+{
+  "_status": "SYNTHETIC fallback rates (units of currency per 1 EUR). Used only when the live ECB API is unreachable.",
+  "CZK": { "2026-11-16": 25.12, "2026-11-17": 25.08, "2026-11-18": 25.15, "default": 25.10 },
+  "HUF": { "default": 405.0 },
+  "PLN": { "default": 4.28 },
+  "USD": { "default": 1.08 },
+  "GBP": { "default": 0.85 }
+}

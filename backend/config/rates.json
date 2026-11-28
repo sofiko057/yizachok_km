@@ -1,0 +1,21 @@
+{
+  "_status": "PLACEHOLDER VALUES — verify against the current MPSVR SR measure (domestic stravné) and MF SR measure (foreign allowances) before real use",
+  "domestic_eur": [
+    { "min_hours": 5, "max_hours": 12, "amount": 9.30 },
+    { "min_hours": 12, "max_hours": 18, "amount": 13.80 },
+    { "min_hours": 18, "max_hours": 24, "amount": 21.40 }
+  ],
+  "foreign_daily": {
+    "AT": { "amount": 45.0, "currency": "EUR" },
+    "CZ": { "amount": 35.0, "currency": "EUR" },
+    "HU": { "amount": 35.0, "currency": "EUR" },
+    "PL": { "amount": 35.0, "currency": "EUR" },
+    "DE": { "amount": 45.0, "currency": "EUR" }
+  },
+  "foreign_tiers": [
+    { "max_hours": 6, "pct": 0.25 },
+    { "max_hours": 12, "pct": 0.5 },
+    { "max_hours": 24, "pct": 1.0 }
+  ],
+  "meal_reduction_pct": { "breakfast": 0.25, "lunch": 0.40, "dinner": 0.35 }
+}

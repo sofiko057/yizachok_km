@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+anthropic>=2.14
+pillow>=10.1   # only for scripts/make_samples.py
